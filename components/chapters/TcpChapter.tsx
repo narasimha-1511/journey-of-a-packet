@@ -38,7 +38,7 @@ export function TcpChapter() {
 
   const dropPacket = (id: number) => {
     if (droppedPackets.has(id)) return;
-    setDroppedPackets((prev) => new Set([...prev, id]));
+    setDroppedPackets((prev) => new Set(Array.from(prev).concat(id)));
     setTimeout(() => {
       setRetransmits((prev) => [...prev, id]);
     }, 1500);
@@ -123,7 +123,6 @@ export function TcpChapter() {
                           </span>
                           <motion.div
                             className="flex-1 h-0.5 relative"
-                            style={{ background: `${color}40` }}
                             initial={{ scaleX: 0 }}
                             animate={{ scaleX: 1 }}
                             style={{

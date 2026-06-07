@@ -304,7 +304,7 @@ const COMMANDS: CommandDef[] = [
 
 const CATEGORIES = ["All", "DNS", "ARP", "Routing", "TCP/Sockets", "TLS", "HTTP", "NAT", "Docker", "Kubernetes", "Capture"];
 
-const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string; color?: string; style?: React.CSSProperties }>> = {
   DNS: Globe,
   ARP: Wifi,
   Routing: Radio,
@@ -603,7 +603,7 @@ export function PracticeTerminal() {
                             className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5"
                             style={{ background: `${color}15` }}
                           >
-                            <Icon className="w-3.5 h-3.5" style={{ color }} />
+                            <Icon className="w-3.5 h-3.5" color={color} />
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2 mb-0.5">
