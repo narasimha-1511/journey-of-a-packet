@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 2%;
+    --foreground: 220 20% 95%;
+    --card: 220 25% 4%;
+    --card-foreground: 220 20% 95%;
+    --popover: 220 25% 5%;
+    --popover-foreground: 220 20% 95%;
+    --primary: 152 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 220 25% 8%;
+    --secondary-foreground: 220 20% 70%;
+    --muted: 220 25% 8%;
+    --muted-foreground: 220 15% 45%;
+    --accent: 152 100% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 10%;
+    --input: 220 25% 8%;
+    --ring: 152 100% 50%;
+    --radius: 0.75rem;
+
+    /* Neon palette */
+    --neon-green: #00ff88;
+    --neon-cyan: #00e5ff;
+    --neon-blue: #2979ff;
+    --neon-purple: #d500f9;
+    --neon-orange: #ff6b00;
+    --neon-yellow: #ffea00;
+    --neon-amber: #ff9100;
+    --neon-indigo: #326ce5;
+
+    /* Background layers */
+    --bg-base: #020408;
+    --bg-surface: #0a0f1a;
+    --bg-elevated: #0f1929;
+
+    /* Glow shadows */
+    --glow-green: 0 0 20px rgba(0,255,136,0.5), 0 0 60px rgba(0,255,136,0.2);
+    --glow-cyan: 0 0 20px rgba(0,229,255,0.5), 0 0 60px rgba(0,229,255,0.2);
+    --glow-blue: 0 0 20px rgba(41,121,255,0.5), 0 0 60px rgba(41,121,255,0.2);
+    --glow-purple: 0 0 20px rgba(213,0,249,0.5), 0 0 60px rgba(213,0,249,0.2);
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: hsl(var(--foreground));
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(0, 255, 136, 0.3);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg-base); }
+  ::-webkit-scrollbar-thumb { background: rgba(0,255,136,0.3); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(0,255,136,0.6); }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  .glow-green { box-shadow: var(--glow-green); }
+  .glow-cyan { box-shadow: var(--glow-cyan); }
+  .glow-blue { box-shadow: var(--glow-blue); }
+  .glow-purple { box-shadow: var(--glow-purple); }
+
+  .text-glow-green {
+    text-shadow: 0 0 20px rgba(0,255,136,0.8), 0 0 40px rgba(0,255,136,0.4);
+  }
+  .text-glow-cyan {
+    text-shadow: 0 0 20px rgba(0,229,255,0.8), 0 0 40px rgba(0,229,255,0.4);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-purple {
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .packet-glow {
+    filter: drop-shadow(0 0 6px var(--neon-green)) drop-shadow(0 0 20px rgba(0,255,136,0.4));
+  }
+
+  .sticky-viewport {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Hide scrollbars everywhere in the app */
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+}
